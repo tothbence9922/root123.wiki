@@ -39,7 +39,12 @@ A funkcionális követelmények a feladat leírásából származnak.
   * Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket
   * Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe
 * Authorization - Autorizáció
-
+Minden művelet szerepkörhöz kötött:
+  * CAFF formátumú animációkat letölteni, feltölteni, hozzájuk kommenteket fűzni csak vásárló tud
+  * CAFF formátumú animációkat keresni vásárló és adminisztrátor tud
+  * animációkhoz kommenteket fűzni csak a vásárló tud
+  * CAFF formátumú fájlokat törölni csak adminisztrátor tud
+  * Felhasználókat törölni, bannolni, unbannolni csak adminisztrátor tud
 * Auditing - Auditálás
   * Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell
 
