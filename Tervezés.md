@@ -1,14 +1,48 @@
 ## Követelmények
 ### Funkcionális követelmények
-Use-case-ek:
-* A Felhasználó use-case diagramja
-![User use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png)
+A funkcionális követelmények a feladat leírásából származnak. 
+* A rendszernek két fő aktora van:
+  * felhasználó 
+  * adminisztrátor
 
-* Az adminisztrátor use-case diagramja
-![Admin use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png){:height="50%" width="50%"}
+* A felhasználó képes:
+  * regisztrálni a webáruház rendszerébe
+  * bejelentkezni az áruházba
+  * CAFF formátumú animációkat keresni, letölteni, feltölteni
+  * CAFF formátumú animációkhoz megjegyzéseket fűzni
+* A felhasználó use-case diagramja<br/>  
+<img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png" width="400"  ><br/>
 
-Ezek UML Use-case-en
+* Az adminisztrátor képes:
+  * bejelentkezni az áruházba
+  * CAFF formátumú animációkat törölni
+  * Megjegyzéseket törölni, moderálni
+  * Felhasználókat tiltani???
+* Az adminisztrátor use-case diagramja  <br/>
+<img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png" width="400"  ><br/>
+
 ### Biztonsági követelmények és célok
+* Confidentiality - Bizalmasság
+  * A felhasználók csak a saját bizalmas adataikat láthatják
+  * Az adminisztrátor csak a saját bizalmas adatait látja
+* Integrity - Integritás
+  * A felhasználók csak a saját bizalmas adataikat módosíthatják
+  * Az adminisztrátor csak a saját bizalmas adatait módosíthatja
+* Availability - Elérhetőség 
+  * A felhasználók bármikor kereshetnek, tölthetnek le és fel CAFF fájlokat
+  * Az adminisztrátor bármikor törölhet felhasználókat és kommenteket
+  * Az adminisztrátor bármikor bannolhat/unbannolhat felhasználókat???
+  * A rendszer minden modern böngészőt támogat (i see you IE8)
+* Authentication - Autentikálás
+  * A felhasználók csak bejelentkezés után használhatják a webáruház felsorolt funkcionalitásait
+  * A felhasználók regisztrálását maguk végzik el
+  * Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket
+  * Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe
+* Authorization - Autorizáció
+
+* Auditing - Auditálás
+  * Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell
+
 ### Threat assessment
 #### Assetek megállapítása
 * Assetek megjelenítése adatfolyam diagramon:
