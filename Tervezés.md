@@ -22,6 +22,8 @@ A funkcionális követelmények a feladat leírásából származnak.
 <img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png" width="400"  ><br/>
 
 ### Biztonsági követelmények és célok
+<img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png" width="400"  ><br/>
+
 * Confidentiality - Bizalmasság
   * A felhasználók csak a saját bizalmas adataikat láthatják
   * Az adminisztrátor csak a saját bizalmas adatait látja
@@ -39,17 +41,25 @@ A funkcionális követelmények a feladat leírásából származnak.
   * Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket
   * Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe
 * Authorization - Autorizáció
-Minden művelet szerepkörhöz kötött:
-  * CAFF formátumú animációkat letölteni, feltölteni, hozzájuk kommenteket fűzni csak vásárló tud
-  * CAFF formátumú animációkat keresni vásárló és adminisztrátor tud
-  * animációkhoz kommenteket fűzni csak a vásárló tud
-  * CAFF formátumú fájlokat törölni csak adminisztrátor tud
-  * Felhasználókat törölni, bannolni, unbannolni csak adminisztrátor tud
+
 * Auditing - Auditálás
   * Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell
 
 ### Threat assessment
 #### Assetek megállapítása
+* Fizikai asset-ek
+  * A webshop üzemeltetéséhez szükséges hardverek
+  * Ilyen lehet a TODO
+* Emberi asset-ek
+  * Emberi asset-ek alatt a webshopon lévő felhasználókat értjük amit két hozzáférési jog alapján két csoportba oszthatunk:
+    * Felhasználó
+    * Admin
+* Logikai asset-ek
+  * Komponensek:
+    * Autentikációs komponens:\
+A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens felel a felhasználók belépési adatainak ellenőrzésért.
+    * UserData Manager:\
+        A felhasználó adatok felvételéért felel a regisztráció során
 * Assetek megjelenítése adatfolyam diagramon:
   * kliens
   * szerver
