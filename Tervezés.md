@@ -33,7 +33,7 @@ Ezek UML Use-case-en
 * Interface-ek minden use-case -hez!!
 ### A rendszer viselkedése( UML szekvencia diagramok )
 * Hiba nélküli lefutások
-* Hibás lefutások
+* Hibás lefutások\
 Konzisztensen a komponens diagrammal (komponensek, interface-ek nevei)
 ## Tesztelési tervek
 ### Funkcionális tesztelés
