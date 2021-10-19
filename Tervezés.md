@@ -1,17 +1,12 @@
 ## Követelmények
 ### Funkcionális követelmények
 Use-case-ek:
-* User management:
-  * Regisztráció
-  * login
-  * admin felhasználó törlés
-  * admin felhasználó adatmódosítás
-* CAFF funkciók:
-  * feltöltés
-  * letöltés
-  * keresés
-  * kommentek hozzáfűzése
-![kép címe](https://github.com/tothbence9922/root123/blob/main/documentation/images/sample.jpg)
+* A Felhasználó use-case diagramja
+![User use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.jpg)
+
+* Az adminisztrátor use-case diagramja
+![Admin use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.jpg)
+
 Ezek UML Use-case-en
 ### Biztonsági követelmények és célok
 ### Threat assessment
