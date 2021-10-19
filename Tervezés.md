@@ -2,10 +2,10 @@
 ### Funkcionális követelmények
 Use-case-ek:
 * A Felhasználó use-case diagramja
-![User use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/user_ausecase.png)
+![User use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png)
 
 * Az adminisztrátor use-case diagramja
-![Admin use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/imagaes/admin_usecase.png)
+![Admin use-case diagram](https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png)
 
 Ezek UML Use-case-en
 ### Biztonsági követelmények és célok
