@@ -126,6 +126,7 @@ Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderál
 Konzisztensen a komponens diagrammal (komponensek, interface-ek nevei)
 ## Tesztelési tervek
 ### Funkcionális tesztelés
+* Unit tesztek
 ### Biztonsági tesztelés
 * Coding standard kiválasztása
   * frontend lintelés
