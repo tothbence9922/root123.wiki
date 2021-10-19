@@ -1,5 +1,17 @@
 ## Követelmények
 ### Funkcionális követelmények
+Use-case-ek:
+* User management:
+  * Regisztráció
+  * login
+  * admin felhasználó törlés
+  * admin felhasználó adatmódosítás
+* CAFF funkciók:
+  * feltöltés
+  * letöltés
+  * keresés
+  * kommentek hozzáfűzése
+Ezek UML Use-case-en
 ### Biztonsági követelmények és célok
 ### Threat assessment
 #### Assetek megállapítása
