@@ -11,7 +11,7 @@ A funkcionális követelmények a feladat leírásából származnak.
   * CAFF formátumú animációkat keresni, letölteni, feltölteni
   * CAFF formátumú animációkhoz megjegyzéseket fűzni
 * A felhasználó use-case diagramja<br/>  
-<img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png" width="400"  ><br/>
+<img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png"><br/>
 
 * Az adminisztrátor képes:
   * bejelentkezni az áruházba
@@ -19,10 +19,10 @@ A funkcionális követelmények a feladat leírásából származnak.
   * Megjegyzéseket törölni, moderálni
   * Felhasználókat tiltani???
 * Az adminisztrátor use-case diagramja  <br/>
-<img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png" width="400"  ><br/>
+<img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png"><br/>
 
 ### Biztonsági követelmények és célok
-<img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png" width="400"  ><br/>
+<img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 
 * Confidentiality - Bizalmasság
   * A felhasználók csak a saját bizalmas adataikat láthatják
@@ -68,7 +68,8 @@ A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens
 * Assetek megjelenítése adatfolyam diagramon:
   * kliens
   * szerver
-  * CAFF feldolgozó
+  * CAFF feldolgozó\
+<img alt="A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/data_flow_diagram.png"><br/>
 #### Támadó modell kidolgozása
 A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
 * Spoofing - Megszemélyesítés
