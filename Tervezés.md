@@ -33,14 +33,19 @@ A funkcionális követelmények a feladat leírásából származnak.
 * Availability - Elérhetőség 
   * A felhasználók bármikor kereshetnek, tölthetnek le és fel CAFF fájlokat
   * Az adminisztrátor bármikor törölhet felhasználókat és kommenteket
-  * Az adminisztrátor bármikor bannolhat/unbannolhat felhasználókat???
+  * Az adminisztrátor bármikor bannolhat/unbannolhat felhasználókat
   * A rendszer minden modern böngészőt támogat (i see you IE8)
 * Authentication - Autentikálás
   * A felhasználók csak bejelentkezés után használhatják a webáruház felsorolt funkcionalitásait
   * A felhasználók regisztrálását maguk végzik el
   * Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket
   * Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe
-* Authorization - Autorizáció
+* Authorization - Autorizáció\
+Minden művelet szerepkörhöz kötött. Ahogy ezt korábban is definiáltuk két szerepkör van: felhasználó és adminisztrátor.
+  * CAFF formátumú animációkat letölteni, feltölteni, hozzájuk kommenteket fűzni csak felhasználó tud
+  * CAFF formátumú animációkat keresni felhasználó és adminisztrátor tud
+  * CAFF formátumú fájlokat törölni csak adminisztrátor tud
+  * Felhasználókat törölni, bannolni, unbannolni csak adminisztrátor tud
 
 * Auditing - Auditálás
   * Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell
@@ -66,22 +71,22 @@ A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens
   * CAFF feldolgozó
 #### Támadó modell kidolgozása
 A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
-* Spoofing
+* Spoofing - Megszemélyesítés
   * A támadó felhasználónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre:
     * Adminisztrátorként adatot módosíthat, törölhet
     * Más felhasználónak kiadva magát kommentelhet
     * Más felhasználó által megvásárolt animációkat tölthet le
-* Tampering
+* Tampering - Hamisítás
 
-* Repudiation
+* Repudiation - Letagadhatóság
   * A támadó manipulálja a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét( más user nevét loggolva).
   * A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása
 
-* Information disclosure
+* Information disclosure - Információ szivárgás
 
-* Denial of service
+* Denial of service - Szolgáltatás-megtagadás
 
-* Elevation of privilege
+* Elevation of privilege - Jogosultsági szint emelése
 
 * Abuse case-ek (ezek a felsorolásnál hogy hogy baxhatnak ki velünk)
 ### Szükséges biztonsági funcionalitások
