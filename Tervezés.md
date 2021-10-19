@@ -72,6 +72,31 @@ A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens
 * Biztonsági mechanizmusok felsorolása
 ## Architektúra tervek
 ### A rendszer struktúrája ( UML komponens diagram UMLsec profile használatával)
+* Interfészek:
+  * Regisztráció:\
+Ezen az interfészen keresztül regisztrálhatnak a felhasználók és adminisztrátorok
+
+  * Bejelentkezés:\
+Ezen az interfészen keresztül jelentkezhetnek be a felhasználók és adminisztrátorok a rendszerbe.
+
+  * Kommentelés:\
+A felhasználók ezen az interfészen keresztül hagyhatnak kommenteket a kiválasztott animáció alatt.
+
+  * Böngészés:\
+A felhasználó ezen az interfészen keresztül a kereshet a már  feltöltött animációk között
+
+  * Animáció feltöltése:\
+A felhasználók ezen az interfészen keresztül tölthetik fel az általuk kiválasztott animációt a rendszerbe.
+
+  * Animáció letöltése:\
+A felhasználók ezen az interfészen tudják a letölteni azokat az animációkat amihez hozzáférése van( saját, megvásárolt,ingyenes)
+
+  * Felhasználói fiók felfüggesztése:\
+Az adminisztrátorok ezen az interfészen keresztül tudnak felfüggeszteni vagy törölni felhasználói fiókokat. A felfüggesztés fel is oldható. 
+
+Moderálás:\
+Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.
+
 * Szerver oldali komponensek
   * Felhasználói adatok tárolása + feldolgozása
   * CAFF tároló + feldolgozó + natív parser
