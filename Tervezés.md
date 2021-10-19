@@ -11,6 +11,7 @@ Use-case-ek:
   * letöltés
   * keresés
   * kommentek hozzáfűzése
+![kép címe](https://github.com/tothbence9922/root123/blob/main/documentation/images/sample.jpg)
 Ezek UML Use-case-en
 ### Biztonsági követelmények és célok
 ### Threat assessment
