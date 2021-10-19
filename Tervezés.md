@@ -65,7 +65,24 @@ A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens
   * szerver
   * CAFF feldolgozó
 #### Támadó modell kidolgozása
-* STRIDE használata
+A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
+* Spoofing
+  * A támadó felhasználónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre:
+    * Adminisztrátorként adatot módosíthat, törölhet
+    * Más felhasználónak kiadva magát kommentelhet
+    * Más felhasználó által megvásárolt animációkat tölthet le
+* Tampering
+
+* Repudiation
+  * A támadó manipulálja a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét( más user nevét loggolva).
+  * A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása
+
+* Information disclosure
+
+* Denial of service
+
+* Elevation of privilege
+
 * Abuse case-ek (ezek a felsorolásnál hogy hogy baxhatnak ki velünk)
 ### Szükséges biztonsági funcionalitások
 * Biztonsági követelmények felsorolása
