@@ -12,7 +12,7 @@ A funkcionális követelmények a feladat leírásából származnak.
   * CAFF formátumú animációkhoz megjegyzéseket fűzni
 * A felhasználó use-case diagramja<br/>  
 <img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png"><br/>
-
+**1.ábra** User use-case diagram
 * Az adminisztrátor képes:
   * Bejelentkezni az áruházba
   * CAFF formátumú animációkat törölni
@@ -20,11 +20,11 @@ A funkcionális követelmények a feladat leírásából származnak.
   * Felhasználókat tiltani
 * Az adminisztrátor use-case diagramja  <br/>
 <img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png"><br/>
-
+**2.ábra** Admin use-case diagram
 ### Biztonsági követelmények és célok
 A rendszer biztonsági követelményeit a CIA és AAA által meghatározott kategóriákba csoportosítjuk.
 <img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
-
+**3.ábra** A rendszer és környezete
 #### Confidentiality - Bizalmasság
 * A felhasználók csak a saját bizalmas adataikat láthatják.
 * Az adminisztrátor csak a saját bizalmas adatait látja.
@@ -95,35 +95,36 @@ A CAFF fáljlokhoz fűzhető kommentekkel történő interakciókért felel.
   * Napló adatkezelő\
 Mivel minden felhasználói tevékenységet naplózunk, ezért egy külön komponens foglalkozik ennek végrehajtásával, a naplóbejegyzések elérésével, kereshetőségével.
 
-* Assetek megjelenítése adatfolyam diagramon:
-  * kliens
-  * szerver
-  * CAFF feldolgozó\
 <img alt="A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/data_flow_diagram.png"><br/>
+**4.ábra** A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján
 #### Támadó modell kidolgozása
 A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
-* Spoofing - Megszemélyesítés
+* Spoofing - Megszemélyesítés\
 
-A támadó lehet külső vagy belső aktor. Egy belső támadó - egy vásárló - más vásárlónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre: adminisztrátorként adatot módosíthat, törölhet, vagy más vásárlónak kiadva magát kommentelhet.
+A támadó lehet külső vagy belső aktor. Egy belső támadó - egy vásárló - más felhasználónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre:
+  * Adminisztrátorként adatot módosíthat, törölhet
+  * Más felhasználónak kiadva magát kommentelhet\
 Egy külső támadó bármilyen felhasználó nevében megpróbálhat cselekedni.
-* Tampering - Hamisítás:
+
+* Tampering - Hamisítás\
 
 Hamisítás esetén a támadó a rendszer implementálási sérülékenységeit kihasználva különböző bizalmas adatokat változtat meg az ezeket perzisztensen tároló adatbázissal interakcióba lépve. Jelen esetben ez érinthet a felhasználókat érintő személyes információkat (email, jelszó), vagy a rendszerben elérhető CAFF formátumú animációs fájlok megváltoztatását.
-* Repudiation - Tevékenységek letagadhatósága
+* Repudiation - Tevékenységek letagadhatósága\
 
-A tevékenységek letagadhatatlanságát azok naplózásával lehet kiküszöbölni. Azonban fel kell készülni arra, hogy a támadó megpróbálhatja manipulálni a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét( más user nevét loggolva).
-* Information disclosure - Információ szivárgás
+A tevékenységek letagadhatatlanságát azok naplózásával lehet kiküszöbölni. Azonban fel kell készülni arra, hogy a támadó megpróbálhatja manipulálni a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét (más user nevét loggolva).
+* Information disclosure - Információ szivárgás\
 
-Bármilyen bizalmas információ kiszivárgása veszélyt jelent a rendszerre nézve. Ez az információ lehet a felhasználókhoz köthető, de mivel maguk az animációk is regisztrált felhasználók által láthatóak csak (és kereshetőek, letölthetők, stb.), így azok is bizalmas információnak számíthatóak. 
-* Denial of service - Szolgáltatás-megtagadás
+Bármilyen bizalmas információ kiszivárgása és illetéktelen kezekbe jutása veszélyt jelent a rendszerre nézve. Ez az információ lehet a felhasználókhoz köthető, de mivel maguk az animációk is regisztrált felhasználók által láthatóak csak (és kereshetőek, letölthetők, stb.), így azok is bizalmas információnak tekinthetők. 
 
-Erről beszélhetünk, ha a webáruház akár egyetlen funkcionalitása is elérhetetlenné válik. TODO
-* Elevation of privilege - Jogosultsági szint emelése
+* Denial of service - Szolgáltatás-megtagadás\
+
+Erről beszélhetünk, ha a webáruház akár egyetlen funkcionalitása is elérhetetlenné válik, pl. ha egy botnet requestek tömegével terheli a webszerver erőforrásait.
+
+* Elevation of privilege - Jogosultsági szint emelése\
 
 A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása vagy törlése.
 
-* Abuse case-ek (ezek a felsorolásnál hogy hogy baxhatnak ki velünk)
-### Szükséges biztonsági funcionalitások
+### Szükséges biztonsági funkcionalitások
 * Biztonsági követelmények felsorolása
 * Biztonsági mechanizmusok felsorolása
 ## Architektúra tervek
