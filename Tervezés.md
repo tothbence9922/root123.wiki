@@ -125,8 +125,7 @@ Erről beszélhetünk, ha a webáruház akár egyetlen funkcionalitása is elér
 A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása vagy törlése.
 
 ### Szükséges biztonsági funkcionalitások
-* Biztonsági követelmények felsorolása
-* Biztonsági mechanizmusok felsorolása
+A követelmények felsorolásával, a threat assessmentet elvégezve tehát elérendő cél a biztonságos adattárolás - pl. jelszavak esetében hashelés, sózás -, szerepkör-alapú autorizáció, minden tevékenységre kiterjedő naplózás, felhasználó-menedzsment biztonságos regisztrációs folyamattal, felhasználó alapú adat-hozzáférés, jelszó alapú autentikáció.
 ## Architektúra tervek
 ### A rendszer struktúrája
 * Interfészek:
