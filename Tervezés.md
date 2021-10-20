@@ -6,65 +6,95 @@ A funkcionális követelmények a feladat leírásából származnak.
   * adminisztrátor
 
 * A felhasználó képes:
-  * regisztrálni a webáruház rendszerébe
-  * bejelentkezni az áruházba
+  * Regisztrálni a webáruház rendszerébe
+  * Bejelentkezni az áruházba
   * CAFF formátumú animációkat keresni, letölteni, feltölteni
   * CAFF formátumú animációkhoz megjegyzéseket fűzni
 * A felhasználó use-case diagramja<br/>  
 <img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png"><br/>
 
 * Az adminisztrátor képes:
-  * bejelentkezni az áruházba
+  * Bejelentkezni az áruházba
   * CAFF formátumú animációkat törölni
   * Megjegyzéseket törölni, moderálni
-  * Felhasználókat tiltani???
+  * Felhasználókat tiltani
 * Az adminisztrátor use-case diagramja  <br/>
 <img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png"><br/>
 
 ### Biztonsági követelmények és célok
+A rendszer biztonsági követelményeit a CIA és AAA által meghatározott kategóriákba csoportosítjuk.
 <img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 
-* Confidentiality - Bizalmasság
-  * A felhasználók csak a saját bizalmas adataikat láthatják
-  * Az adminisztrátor csak a saját bizalmas adatait látja
-* Integrity - Integritás
-  * A felhasználók csak a saját bizalmas adataikat módosíthatják
-  * Az adminisztrátor csak a saját bizalmas adatait módosíthatja
-* Availability - Elérhetőség 
-  * A felhasználók bármikor kereshetnek, tölthetnek le és fel CAFF fájlokat
-  * Az adminisztrátor bármikor törölhet felhasználókat és kommenteket
-  * Az adminisztrátor bármikor bannolhat/unbannolhat felhasználókat
-  * A rendszer minden modern böngészőt támogat (i see you IE8)
-* Authentication - Autentikálás
-  * A felhasználók csak bejelentkezés után használhatják a webáruház felsorolt funkcionalitásait
-  * A felhasználók regisztrálását maguk végzik el
-  * Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket
-  * Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe
-* Authorization - Autorizáció\
-Minden művelet szerepkörhöz kötött. Ahogy ezt korábban is definiáltuk két szerepkör van: felhasználó és adminisztrátor.
-  * CAFF formátumú animációkat letölteni, feltölteni, hozzájuk kommenteket fűzni csak felhasználó tud
-  * CAFF formátumú animációkat keresni felhasználó és adminisztrátor tud
-  * CAFF formátumú fájlokat törölni csak adminisztrátor tud
-  * Felhasználókat törölni, bannolni, unbannolni csak adminisztrátor tud
+#### Confidentiality - Bizalmasság
+* A felhasználók csak a saját bizalmas adataikat láthatják.
+* Az adminisztrátor csak a saját bizalmas adatait látja.
 
-* Auditing - Auditálás
-  * Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell
+#### Integrity - Integritás
+* A felhasználók csak a saját bizalmas adataikat módosíthatják.
+* Az adminisztrátor csak a saját bizalmas adatait módosíthatja.
+
+#### Availability - Elérhetőség 
+* A vásárlók bármikor kereshetnek, tölthetnek le és fel CAFF fájlokat, fűzhetnek hozzájuk kommenteket.
+* Az adminisztrátor bármikor törölhet felhasználókat és kommenteket.
+* Az adminisztrátor bármikor bannolhat/unbannolhat vásárlókat.
+* A rendszer minden modern böngészőt támogat.
+
+#### Authentication - Autentikálás
+* A vásárlók csak bejelentkezés után használhatják a webáruház funkcionalitásait.
+* A vásárlók regisztrálását maguk végzik el.
+* Az adminisztrátor csak bejelentkezés után hajthatja végre az előbb felsorolt műveleteket.
+* Az adminisztrátor egyedüli entitás, aki már regisztrálva van a rendszerbe.
+
+
+#### Authorization - Autorizáció\
+Minden művelet szerepkörhöz kötött. Ahogy ezt korábban is definiáltuk két szerepkör van: felhasználó és adminisztrátor.
+* CAFF formátumú animációkat letölteni, feltölteni, hozzájuk kommenteket fűzni csak vásárló tud.
+* CAFF formátumú animációkat keresni vásárló és adminisztrátor tud.
+* A vásárló képes a saját maga által feltöltött CAFF formátumú animációk módosítására, törlésére.
+* Az adminisztrátor képes az összes feltöltött CAFF formátumú animáció módosítására, törlésére.
+* Felhasználókat törölni, bannolni, unbannolni csak adminisztrátor tud.
+
+
+#### Auditing - Auditálás
+* Minden aktor - felhasználó és adminisztrátor - minden tevékenységét naplózni kell.
 
 ### Threat assessment
 #### Assetek megállapítása
-* Fizikai asset-ek
-  * A webshop üzemeltetéséhez szükséges hardverek
-  * Ilyen lehet a TODO
+* Fizikai asset-ek\
+  A webshop üzemeltetéséhez szükséges hardverek
+* Ilyen lehet bárminemű szerver, legyen az kiszolgáló vagy adattárolást megvalósító komponens.
+* Ide vehetőek a szerverek és felhasználók közti hálózati elemek.\
+Megjegyzendő, hogy mindezek a konkrét megvalósítástól függően akár egy harmadik félhez is tartozhatnak üzemeltetés terén.
+
 * Emberi asset-ek
   * Emberi asset-ek alatt a webshopon lévő felhasználókat értjük amit két hozzáférési jog alapján két csoportba oszthatunk:
     * Felhasználó
     * Admin
 * Logikai asset-ek
-  * Komponensek:
-    * Autentikációs komponens:\
-A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens felel a felhasználók belépési adatainak ellenőrzésért.
-    * UserData Manager:\
-        A felhasználó adatok felvételéért felel a regisztráció során
+Ide értendők a rendszer működése során felhasznált, tárolt, processzált adatok, információk és mindazon komponensek, melyek ezekkel az adatokkal vagy egy másik komponenssel interakcióba lépnek.\
+
+* A szoftver által felhasznált, tárolt, processzált adatok a következők:
+  * Felhasználói adatok (email, jelszó, […])
+  * CAFF formátumú fájlok adatai (képek, metaadatok, stb.)
+  * Az animációkhoz fűzött kommentek adatai (szöveg, felhasználó, dátum, […])
+  * A felhasználói tevékenységek naplózásának adatai
+
+* Komponensek:
+  * Autentikációs komponens\
+Mivel minden funkció bejelentkezéshez kötött, ez a komponens felel a felhasználók belépési adatainak ellenőrzésért.
+  * Felhasználói adatkezelő\
+A felhasználó adatok felvételéért felel a regisztráció során, valamint bármilyen felhasználói adatot érintő módosításnál, lekérdezésnél ő felel az adatbázissal való kapcsolatért, a lekérdezések, módosítások végrehajtásáért
+  * Hozzáférés-védelmi komponens\
+Egy kiadott parancs esetén el kell dönteni, hogy a parancsot kiadó felhasználónak van-e hozzáférése az adott funkcióhoz. Ezért felel a komponens.
+  * Webszerver\
+Ide futnak be a webalkalmazástól a HTTP kérések és ez irányítja a kérésnek megfelelő funkció-elérést valamelyik másik komponens felé, majd adja vissza a kérésnek megfelelő választ.
+  * CAFF fájlkezelő\
+        Ez a komponens felel bármi CAFF fájllal történő interakció végrehajtásáért onnantól kezdve, hogy kapcsolatot tart pl. a hozzáférés-védelmi komponenssel is az interakció felhasználó általi végrehajthatóságának lekérdezéséért, de a fájlok parseolása is feladata.
+  * Megjegyzés adatkezelő\
+A CAFF fáljlokhoz fűzhető kommentekkel történő interakciókért felel.
+  * Napló adatkezelő\
+Mivel minden felhasználói tevékenységet naplózunk, ezért egy külön komponens foglalkozik ennek végrehajtásával, a naplóbejegyzések elérésével, kereshetőségével.
+
 * Assetek megjelenítése adatfolyam diagramon:
   * kliens
   * szerver
