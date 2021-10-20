@@ -1,4 +1,5 @@
 ## Követelmények
+
 ### Funkcionális követelmények
 A funkcionális követelmények a feladat leírásából származnak. 
 * A rendszernek két fő aktora van:
