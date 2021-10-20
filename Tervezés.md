@@ -152,7 +152,7 @@ A felhasználók ezen az interfészen tudják a letölteni azokat az animációk
 Az adminisztrátorok ezen az interfészen keresztül tudnak felfüggeszteni vagy törölni felhasználói fiókokat. A felfüggesztés fel is oldható. 
 
   * Moderálás:\
-Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.
+Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.\\
 <img alt="A rendszer architektúráját ábrázoló komponens UML diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/component_diagram.png"><br/>
 ### A rendszer viselkedése( UML szekvencia diagramok )
 * Hiba nélküli lefutások
