@@ -214,12 +214,14 @@ Két naplózási folyamatot ír le, az egyik esetben a komponenshez érkezett h�
 
 ## Tesztelési tervek
 ### Funkcionális tesztelés
-* Unit tesztek
+* A funkcionális teszteléshez a Java Spring környezet által nyújtott Spring Boot test-et fogjuk használni ami magával hozza a JUnit teszteket a Hamcrest-et és a Mockito-t.
 ### Biztonsági tesztelés
 * Coding standard kiválasztása
-  * frontend lintelés
-  * backend vmi formázási standard
+  * Frontenden az ESLint standardot alkalmazzuk.
+  * Backenden az alkalmazott keretrendszerhez kialakított szabványt követjük. Ezen felül a CWE top weakness-eit figyelembe vesszük implementáció során, hogy az ismert, kritikus veszélyeket elkerüljük.
 * Coding standard betartásához static code analysis tool
-  * sonarcube lehetne ha java v .net
+  * Mind a Java, mind a C++ kódbázis statikus tesztelésére a SonarCube statikus kód elemző eszközt alkalmazzuk.
 * natív CAFF parser dinamikus tesztelése: 
-  * java/.net kódból hívogatva jól viselkedik-e
+  * Kritikus hibák felderítése AFL fuzzer segítségével
+  * Memória szivárgás felderítés, memória analízis Valgrind segítségével
+  * Egy automated code review tool használatával kiértékeljük a forráskódot, a visszajelzések alapján javítjuk a megtalált hibákat és sebezhetőségeket.
