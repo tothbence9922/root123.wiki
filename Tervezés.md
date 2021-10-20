@@ -73,21 +73,24 @@ A keresésen kívül, minden funkció bejelentkezéshez kötött, ez a komponens
 #### Támadó modell kidolgozása
 A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
 * Spoofing - Megszemélyesítés
-  * A támadó felhasználónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre:
-    * Adminisztrátorként adatot módosíthat, törölhet
-    * Más felhasználónak kiadva magát kommentelhet
-    * Más felhasználó által megvásárolt animációkat tölthet le
-* Tampering - Hamisítás
 
-* Repudiation - Letagadhatóság
-  * A támadó manipulálja a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét( más user nevét loggolva).
-  * A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása
+A támadó lehet külső vagy belső aktor. Egy belső támadó - egy vásárló - más vásárlónak vagy adminisztrátornak adva ki magát a következő támadásokat hajthatja végre: adminisztrátorként adatot módosíthat, törölhet, vagy más vásárlónak kiadva magát kommentelhet.
+Egy külső támadó bármilyen felhasználó nevében megpróbálhat cselekedni.
+* Tampering - Hamisítás:
 
+Hamisítás esetén a támadó a rendszer implementálási sérülékenységeit kihasználva különböző bizalmas adatokat változtat meg az ezeket perzisztensen tároló adatbázissal interakcióba lépve. Jelen esetben ez érinthet a felhasználókat érintő személyes információkat (email, jelszó), vagy a rendszerben elérhető CAFF formátumú animációs fájlok megváltoztatását.
+* Repudiation - Tevékenységek letagadhatósága
+
+A tevékenységek letagadhatatlanságát azok naplózásával lehet kiküszöbölni. Azonban fel kell készülni arra, hogy a támadó megpróbálhatja manipulálni a log üzeneteket, amik az általa végrehajtott műveletekkor keletkeznek, ezzel hamis adatot küldve a logfile-ba, ezzel elrejtve akár a kilétét( más user nevét loggolva).
 * Information disclosure - Információ szivárgás
 
+Bármilyen bizalmas információ kiszivárgása veszélyt jelent a rendszerre nézve. Ez az információ lehet a felhasználókhoz köthető, de mivel maguk az animációk is regisztrált felhasználók által láthatóak csak (és kereshetőek, letölthetők, stb.), így azok is bizalmas információnak számíthatóak. 
 * Denial of service - Szolgáltatás-megtagadás
 
+Erről beszélhetünk, ha a webáruház akár egyetlen funkcionalitása is elérhetetlenné válik. TODO
 * Elevation of privilege - Jogosultsági szint emelése
+
+A támadó felhasználói rangból adminisztrátori rangra léphet, ezzel elérve azokat a funkciókat amik addig számára elérhetetlenek voltak, mint például az adatok módosítása vagy törlése.
 
 * Abuse case-ek (ezek a felsorolásnál hogy hogy baxhatnak ki velünk)
 ### Szükséges biztonsági funcionalitások
