@@ -169,22 +169,22 @@ Egy felhasználó bejelentkezését mutatja be az ábra, a felhasználó elküld
 
   * Adatok módosítása\
 Az ábrán az látható, ahogy egy adminisztrátor (admin) egy másik felhasználó adatait módosítja, először elküldi a felhasználó nevét, és a módosítandó értékek paramétereit. Ezt követően az adatkezelő megvizsgálja , hogy a megadott felhasználó létezik-e, ha igen akkor végrehajtjuk a módosítást, ellenkező esetben pedig hibával térünk vissza. A felhasználói fiókok felfüggesztése és engedélyezése is ebbe a kategóriába tartozik. 
-<br/><img alt="Adatok módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Adatok módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_modification_sequence_diagram.png"><br/>
 **8.ábra** Adatok módosítása UML szekvenciadiagram
 
   * Felhasználó törlése\
 Hasonlóan a módosításhoz az admin elküldi a törlendő felhasználó nevét, majd miután az adatkezelő ellenőrizte ,hogy  a megadott user létezik, töröljük azt.
-<br/><img alt="Felhasználó törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Felhasználó törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_delete_sequence_diagram.png"><br/>
 **9.ábra** Felhasználó törlése UML szekvenciadiagram
 
   * Hitelesítés\
 Az ábra az Authorization folyamatát írja le. Egy felhasználótól érkezett hívás esetén, lekérést indítunk a hozzáférés védelmi komponens felé, ami Login Token és a végrehajtott funkció azonosítója alapján engedélyezi vagy elutasítja az adott műveletet.
-<br/><img alt="Hitelesítés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Hitelesítés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/auth_sequence_diagram.png"><br/>
 **10.ábra** Hitelesítés UML szekvenciadiagram
 
   * Kommentelés\
 Kommentek feldolgozása során összerendeljük az CAFF ID-t a megadott kommenttel. Amennyiben a CAFF-hoz rendelt kommentek között már szerepel a paraméterként küldött ID, frissítjük azt(komment szerkesztés). Ellenkező esetben újat adunk hozzá.
-<br/><img alt="Kommentelés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Kommentelés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/comment_sequence_diagram.png"><br/>
 **11.ábra** Kommentelés UML szekvenciadiagram
 
   * CAFF fájl feltöltése\
