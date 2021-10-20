@@ -159,12 +159,12 @@ Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderál
 ### A rendszer viselkedése
   * Regisztráció\
 Egy felhasználó regisztrációs folyamatot mutat be, leellenőrizve, hogy duplikált userek ne létezzenek. A regisztrációs kérést követően az adatbázis adatai alapján ellenőrizzük, hogy nincs-e ütközés a felhasználó nevekben. Ezután létrehozzuk a felhasználót és elküldjük a választ.
-<br/><img alt="Regisztráció UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Regisztráció UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/register_sequence_diagram.png"><br/>
 **6.ábra** Regisztráció UML szekvenciadiagram
 
   * Bejelentkezés\
 Egy felhasználó bejelentkezését mutatja be az ábra, a felhasználó elküldi az adatait, ezekkel azonosítjuk a felhasználót és engedélyezhetjük a belépését. A bejelentkezett felhasználó innentől elérheti a képeket és módosíthatja is a sajátjait, illetve kommentelhet.
-<br/><img alt="Bejelentkezés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Bejelentkezés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/login_sequence_diagram.png"><br/>
 **7.ábra** Bejelentkezés UML szekvenciadiagram
 
   * Adatok módosítása\
@@ -189,27 +189,27 @@ Kommentek feldolgozása során összerendeljük az CAFF ID-t a megadott kommentt
 
   * CAFF fájl feltöltése\
 Egy CAFF fájl feltöltését írja le, először az adatkezelő megnézi, hogy nincs-e ütközés a szerveren, majd generáltat egy előnézetet a CAFF Parser komponenssel. Az előnézettel együtt feltölti ezután a CAFF formátumú fájlt az adatbázisba és elküldi a választ a kliensnek.
-<br/><img alt="CAFF fájl feltöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl feltöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/caff_upload_sequence_diagram.png"><br/>
 **12.ábra** CAFF fájl feltöltése UML szekvenciadiagram
 
   * CAFF fájl letöltése\
 Egy CAFF formátumú fájl szerverről való letöltését mutatja be. Először ellenőrzi, hogy létezik-e ilyen kép, majd elindítja a letöltést. A letöltött fájl CAFF formátumban lesz elérhető a kliens számára.
-<br/><img alt="CAFF fájl letöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl letöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/caff_download_sequence_diagram.png"><br/>
 **13.ábra** CAFF fájl letöltése UML szekvenciadiagram
 
   * CAFF fájl módosítása\
 A CAFF formátumú fájl adatainak módosítását mutatja be. A fájlhoz tartozó paramétereket és a fájlnevet megkapva először megkeressük a képet ha létezik. Majd ezután a módosítási kérelmet is elküldjük, amire megkapjuk a választ és az eredményt. Ezután ezt visszaküldjük a kliensnek.
-<br/><img alt="CAFF fájl módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/caff_modification_sequence_diagram.png"><br/>
 **14.ábra** CAFF fájl módosítása UML szekvenciadiagram
 
   * CAFF fájl törlése\
 Egy CAFF formátumú fájl törlését mutatja be. A törlést fájlnévvel kezdeményezheti a kliens, a fájlnév alapján megkeressük a fájlt az adatbázisban, először a hozzátartozó kommenteket töröljük, majd magát a fájlt.
-<br/><img alt="CAFF fájl törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/caff_delete_sequence_diagram.png"><br/>
 **15.ábra** CAFF fájl törlése UML szekvenciadiagram
 
   * Naplózás\
 Két naplózási folyamatot ír le, az egyik esetben a komponenshez érkezett hívást naplózza, először ellenőrzi, hogy a bejegyzés formátuma helyes-e, validálja azt majd elmenti a napló bejegyzést. A második esetben két komponens közötti hívás naplózását láthatjuk, ahol mind a két komponenst azonosítva naplózzuk az eseményt.
-<br/><img alt="Naplózás UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Naplózás UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/logging_sequence_diagram.png"><br/>
 **16.ábra** Naplózás UML szekvenciadiagram
 
 ## Tesztelési tervek
