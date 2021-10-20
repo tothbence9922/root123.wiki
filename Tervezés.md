@@ -152,10 +152,33 @@ A felhasználók ezen az interfészen tudják a letölteni azokat az animációk
 Az adminisztrátorok ezen az interfészen keresztül tudnak felfüggeszteni vagy törölni felhasználói fiókokat. A felfüggesztés fel is oldható. 
 
   * Moderálás:\
-Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.\\
+Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.\
 <img alt="A rendszer architektúráját ábrázoló komponens UML diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/component_diagram.png"><br/>
-### A rendszer viselkedése( UML szekvencia diagramok )
+**5. ábra** A rendszer architektúráját ábrázoló komponens UML diagram
+### A rendszer viselkedése
 * Hiba nélküli lefutások
+  * Regisztráció\
+Egy felhasználó regisztrációs folyamatot mutat be, leellenőrizve, hogy duplikált userek ne létezzenek. A regisztrációs kérést követően az adatbázis adatai alapján ellenőrizzük, hogy nincs-e ütközés a felhasználó nevekben. Ezután létrehozzuk a felhasználót és elküldjük a választ.
+  * Bejelentkezés\
+Egy felhasználó bejelentkezését mutatja be az ábra, a felhasználó elküldi az adatait, ezekkel azonosítjuk a felhasználót és engedélyezhetjük a belépését. A bejelentkezett felhasználó innentől elérheti a képeket és módosíthatja is a sajátjait, illetve kommentelhet.
+  * Adatok módosítása\
+Az ábrán az látható, ahogy egy adminisztrátor (admin) egy másik felhasználó adatait módosítja, először elküldi a felhasználó nevét, és a módosítandó értékek paramétereit. Ezt követően az adatkezelő megvizsgálja , hogy a megadott felhasználó létezik-e, ha igen akkor végrehajtjuk a módosítást, ellenkező esetben pedig hibával térünk vissza. A felhasználói fiókok felfüggesztése és engedélyezése is ebbe a kategóriába tartozik.  
+  * Felhasználó törlése\
+Hasonlóan a módosításhoz az admin elküldi a törlendő felhasználó nevét, majd miután az adatkezelő ellenőrizte ,hogy  a megadott user létezik, töröljük azt.
+  * Hitelesítés\
+Az ábra az Authorization folyamatát írja le. Egy felhasználótól érkezett hívás esetén, lekérést indítunk a hozzáférés védelmi komponens felé, ami Login Token és a végrehajtott funkció azonosítója alapján engedélyezi vagy elutasítja az adott műveletet.
+  * Kommentelés\
+Kommentek feldolgozása során összerendeljük az CAFF ID-t a megadott kommenttel. Amennyiben a CAFF-hoz rendelt kommentek között már szerepel a paraméterként küldött ID, frissítjük azt(komment szerkesztés). Ellenkező esetben újat adunk hozzá.
+  * CAFF fájl feltöltése\
+Egy CAFF fájl feltöltését írja le, először az adatkezelő megnézi, hogy nincs-e ütközés a szerveren, majd generáltat egy előnézetet a CAFF Parser komponenssel. Az előnézettel együtt feltölti ezután a CAFF formátumú fájlt az adatbázisba és elküldi a választ a kliensnek.
+  * CAFF fájl letöltése\
+Egy CAFF formátumú fájl szerverről való letöltését mutatja be. Először ellenőrzi, hogy létezik-e ilyen kép, majd elindítja a letöltést. A letöltött fájl CAFF formátumban lesz elérhető a kliens számára.
+  * CAFF fájl módosítása\
+A CAFF formátumú fájl adatainak módosítását mutatja be. A fájlhoz tartozó paramétereket és a fájlnevet megkapva először megkeressük a képet ha létezik. Majd ezután a módosítási kérelmet is elküldjük, amire megkapjuk a választ és az eredményt. Ezután ezt visszaküldjük a kliensnek.
+  * CAFF fájl törlése\
+Egy CAFF formátumú fájl törlését mutatja be. A törlést fájlnévvel kezdeményezheti a kliens, a fájlnév alapján megkeressük a fájlt az adatbázisban, először a hozzátartozó kommenteket töröljük, majd magát a fájlt.
+  * Naplózás\
+Két naplózási folyamatot ír le, az egyik esetben a komponenshez érkezett hívást naplózza, először ellenőrzi, hogy a bejegyzés formátuma helyes-e, validálja azt majd elmenti a napló bejegyzést. A második esetben két komponens közötti hívás naplózását láthatjuk, ahol mind a két komponenst azonosítva naplózzuk az eseményt.
 * Hibás lefutások\
 Konzisztensen a komponens diagrammal (komponensek, interface-ek nevei)
 ## Tesztelési tervek
