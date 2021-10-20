@@ -224,4 +224,3 @@ Két naplózási folyamatot ír le, az egyik esetben a komponenshez érkezett h�
 * natív CAFF parser dinamikus tesztelése: 
   * Kritikus hibák felderítése AFL fuzzer segítségével
   * Memória szivárgás felderítés, memória analízis Valgrind segítségével
-  * Egy automated code review tool használatával kiértékeljük a forráskódot, a visszajelzések alapján javítjuk a megtalált hibákat és sebezhetőségeket.
