@@ -11,19 +11,19 @@ A funkcionális követelmények a feladat leírásából származnak.
   * CAFF formátumú animációkat keresni, letölteni, feltölteni
   * CAFF formátumú animációkhoz megjegyzéseket fűzni
 * A felhasználó use-case diagramja<br/>  
-<img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png"><br/>
+<br/><img alt="User use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/user_usecase.png"><br/>
 **1.ábra** User use-case diagram
 * Az adminisztrátor képes:
   * Bejelentkezni az áruházba
   * CAFF formátumú animációkat törölni
   * Megjegyzéseket törölni, moderálni
   * Felhasználókat tiltani
-* Az adminisztrátor use-case diagramja  <br/>
-<img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png"><br/>
+* Az adminisztrátor use-case diagramja  
+<br/><img alt="Admin use-case diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/admin_usecase.png"><br/>
 **2.ábra** Admin use-case diagram
 ### Biztonsági követelmények és célok
 A rendszer biztonsági követelményeit a CIA és AAA által meghatározott kategóriákba csoportosítjuk.
-<img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="A rendszer és környezete" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **3.ábra** A rendszer és környezete
 #### Confidentiality - Bizalmasság
 * A felhasználók csak a saját bizalmas adataikat láthatják.
@@ -95,7 +95,7 @@ A CAFF fáljlokhoz fűzhető kommentekkel történő interakciókért felel.
   * Napló adatkezelő\
 Mivel minden felhasználói tevékenységet naplózunk, ezért egy külön komponens foglalkozik ennek végrehajtásával, a naplóbejegyzések elérésével, kereshetőségével.
 
-<img alt="A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/data_flow_diagram.png"><br/>
+<br/><img alt="A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/data_flow_diagram.png"><br/>
 **4.ábra** A rendszer adatfolyam ábrája az Use-case-ek illetve az Assetek alapján
 #### Támadó modell kidolgozása
 A STRIDE keretrendszer alkalmazásával soroljuk fel az egyes támadási módok lehetséges alkalmazását a rendszerrel szemben.
@@ -153,63 +153,63 @@ Az adminisztrátorok ezen az interfészen keresztül tudnak felfüggeszteni vagy
 
   * Moderálás:\
 Az adminisztrátorok ezen az interfészen keresztül tudnak kommenteket moderálni illetve törölni.\
-<img alt="A rendszer architektúráját ábrázoló komponens UML diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/component_diagram.png"><br/>
+<br/><img alt="A rendszer architektúráját ábrázoló komponens UML diagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/component_diagram.png"><br/>
 **5. ábra** A rendszer architektúráját ábrázoló komponens UML diagram
 
 ### A rendszer viselkedése
   * Regisztráció\
 Egy felhasználó regisztrációs folyamatot mutat be, leellenőrizve, hogy duplikált userek ne létezzenek. A regisztrációs kérést követően az adatbázis adatai alapján ellenőrizzük, hogy nincs-e ütközés a felhasználó nevekben. Ezután létrehozzuk a felhasználót és elküldjük a választ.
-<img alt="Regisztráció UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Regisztráció UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **6.ábra** Regisztráció UML szekvenciadiagram
 
   * Bejelentkezés\
 Egy felhasználó bejelentkezését mutatja be az ábra, a felhasználó elküldi az adatait, ezekkel azonosítjuk a felhasználót és engedélyezhetjük a belépését. A bejelentkezett felhasználó innentől elérheti a képeket és módosíthatja is a sajátjait, illetve kommentelhet.
-<img alt="Bejelentkezés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Bejelentkezés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **7.ábra** Bejelentkezés UML szekvenciadiagram
 
   * Adatok módosítása\
 Az ábrán az látható, ahogy egy adminisztrátor (admin) egy másik felhasználó adatait módosítja, először elküldi a felhasználó nevét, és a módosítandó értékek paramétereit. Ezt követően az adatkezelő megvizsgálja , hogy a megadott felhasználó létezik-e, ha igen akkor végrehajtjuk a módosítást, ellenkező esetben pedig hibával térünk vissza. A felhasználói fiókok felfüggesztése és engedélyezése is ebbe a kategóriába tartozik. 
-<img alt="Adatok módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Adatok módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **8.ábra** Adatok módosítása UML szekvenciadiagram
 
   * Felhasználó törlése\
 Hasonlóan a módosításhoz az admin elküldi a törlendő felhasználó nevét, majd miután az adatkezelő ellenőrizte ,hogy  a megadott user létezik, töröljük azt.
-<img alt="Felhasználó törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Felhasználó törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **9.ábra** Felhasználó törlése UML szekvenciadiagram
 
   * Hitelesítés\
 Az ábra az Authorization folyamatát írja le. Egy felhasználótól érkezett hívás esetén, lekérést indítunk a hozzáférés védelmi komponens felé, ami Login Token és a végrehajtott funkció azonosítója alapján engedélyezi vagy elutasítja az adott műveletet.
-<img alt="Hitelesítés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Hitelesítés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **10.ábra** Hitelesítés UML szekvenciadiagram
 
   * Kommentelés\
 Kommentek feldolgozása során összerendeljük az CAFF ID-t a megadott kommenttel. Amennyiben a CAFF-hoz rendelt kommentek között már szerepel a paraméterként küldött ID, frissítjük azt(komment szerkesztés). Ellenkező esetben újat adunk hozzá.
-<img alt="Kommentelés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Kommentelés UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **11.ábra** Kommentelés UML szekvenciadiagram
 
   * CAFF fájl feltöltése\
 Egy CAFF fájl feltöltését írja le, először az adatkezelő megnézi, hogy nincs-e ütközés a szerveren, majd generáltat egy előnézetet a CAFF Parser komponenssel. Az előnézettel együtt feltölti ezután a CAFF formátumú fájlt az adatbázisba és elküldi a választ a kliensnek.
-<img alt="CAFF fájl feltöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl feltöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **12.ábra** CAFF fájl feltöltése UML szekvenciadiagram
 
   * CAFF fájl letöltése\
 Egy CAFF formátumú fájl szerverről való letöltését mutatja be. Először ellenőrzi, hogy létezik-e ilyen kép, majd elindítja a letöltést. A letöltött fájl CAFF formátumban lesz elérhető a kliens számára.
-<img alt="CAFF fájl letöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl letöltése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **13.ábra** CAFF fájl letöltése UML szekvenciadiagram
 
   * CAFF fájl módosítása\
 A CAFF formátumú fájl adatainak módosítását mutatja be. A fájlhoz tartozó paramétereket és a fájlnevet megkapva először megkeressük a képet ha létezik. Majd ezután a módosítási kérelmet is elküldjük, amire megkapjuk a választ és az eredményt. Ezután ezt visszaküldjük a kliensnek.
-<img alt="CAFF fájl módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl módosítása UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **14.ábra** CAFF fájl módosítása UML szekvenciadiagram
 
   * CAFF fájl törlése\
 Egy CAFF formátumú fájl törlését mutatja be. A törlést fájlnévvel kezdeményezheti a kliens, a fájlnév alapján megkeressük a fájlt az adatbázisban, először a hozzátartozó kommenteket töröljük, majd magát a fájlt.
-<img alt="CAFF fájl törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="CAFF fájl törlése UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **15.ábra** CAFF fájl törlése UML szekvenciadiagram
 
   * Naplózás\
 Két naplózási folyamatot ír le, az egyik esetben a komponenshez érkezett hívást naplózza, először ellenőrzi, hogy a bejegyzés formátuma helyes-e, validálja azt majd elmenti a napló bejegyzést. A második esetben két komponens közötti hívás naplózását láthatjuk, ahol mind a két komponenst azonosítva naplózzuk az eseményt.
-<img alt="Naplózás UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
+<br/><img alt="Naplózás UML szekvenciadiagram" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/system_environment.png"><br/>
 **16.ábra** Naplózás UML szekvenciadiagram
 
 ## Tesztelési tervek
