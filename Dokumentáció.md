@@ -1,5 +1,5 @@
 ### Natív Parser
-### Projekt tartalma
+#### Projekt tartalma
 A Parser futtatható egyedülálló alkalmazásként is, a projektben található makefile segítségével, ez a Parser mappában található forráskódókat használja.
 A caffparser mappában található fájlok a webalkalmazáshoz szükséges dll előállításához szükségesek.
 #### Fejlesztés
