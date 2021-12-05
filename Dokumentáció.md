@@ -2,7 +2,7 @@
 #### Projekt tartalma
 A Parser futtatható egyedülálló alkalmazásként is, a projektben található makefile segítségével, ez a Parser mappában található forráskódókat használja.
 A caffparser mappában található fájlok a webalkalmazáshoz szükséges dll előállításához szükségesek.
-### Komponensek
+##### Komponensek
 * CIFF - A CIFF fájlok feldolgozásáért es annak adatainak eltárolásáért felel.
 * CAFF - A CAFF fejlécet olvassa be és menti el az adatait egészen a CIFF image kezdetéig, azt egy általa példányosított CIFF objektumra bízza.
 * ParserException - Általunk definiált exception ami parse-olás közben felmerült hibákról ad visszajelzést.
