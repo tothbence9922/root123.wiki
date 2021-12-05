@@ -184,4 +184,11 @@ A Keycloak és a backend alkalmazás is a MySQL adatbázisra támaszkodik az ada
 * Majd a frontend-et kell indítani npm program szükséges hozzá és a frontend mappából indítjuk:
   * npm i
   * npm start
+* Keycloak konfiguráció
+  * Hozzunk létre egy testrealm nevű realmot
+  * Hozzunk létre egy "user" nevű role-t, ezt adjuk a default-realm-role-okhoz
+  * Hozzunk létre egy "admin_user" nevű role-t
+  * Hozzunk létre egy admin felhasználót melynek ezt megadjuk
+  * Hozzunk létre egy "app" nevű client-et, ennek Valid Redirect url-nek adjuk meg a "*"-ot
+  * A realm-on belül engedélyezzük a client regisztrációt
 
