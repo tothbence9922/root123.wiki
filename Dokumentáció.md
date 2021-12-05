@@ -41,6 +41,109 @@ Egy másik fontos szempont volt, hogy a parser ne okozzon memóriaszivárgást ,
 ## Webalkalmazás
 
 ### Felhasznált technológiák
+
 #### React
-#### React
-#### React
+A kliens alkalmazás alapját a React nevű JavaScript könyvtár adja.
+Ennek a könyvtárnak főbb előnyei:
+* Deklaratív
+  * A React JSX -et használ, ami a JavaScript nyelvi szintaxisának kiterjesztése.
+Ez lehetővé teszi a webalkalmazás megjelenésének megfogalmazását
+JavaScript kód részeként. Ennek számomra talán a legfőbb előnye, hogy
+támogatja a következő, 2.2.1.2-es pontban kifejtett Komponens alapú
+fejlesztést, illetve a JavaScript objektumok “HTML kódba ágyazása” – itt
+valójában JSX kifejezésekbe való ágyazásáról van szó – is könnyen érthető
+és közvetlenül, (jQuery, HTML objektumok id alapú referenciája alapján
+értékadás nélkül).
+* Komponens alapú
+  * A React komponens alapú gondolkodás módot “erőltet” a fejlesztőre, ezért
+egy OOP nyelvekhez és elvekhez szokott fejlesztőnek könnyű átszokni
+‘frontend fejlesztésre’, a kódban megjelenő komponensek külön fájlokban,
+effektíve egy átlátható hierarchiába rendezhetőek így könnyen kezelhető,
+‘nem spagetti’ kódot kapunk.
+Az egyes komponensek (esetemben függvény komponensek [functional
+components]) felelősek alapesetben mind saját állapotuk tárolásáért, mind
+saját megjelenítésükért - melyet visszatérési értékként adott JSX kifejezés
+valósít meg.
+* Virtuális DOM fát tart számon
+  * A DOM fát - azaz Document Object Model fát - a webalkalmazás (illetve a
+böngésző) által megjelenített HTML tagek alkotják.
+A Virtuális DOM fa használata a webalkalmazás teljesítmény beli javulását
+eredményezi, mivel a Virtuális DOM fa lehetővé teszi az egyes fa elemek
+szeparált frissítését anélkül, hogy felesleges elemeket kellene újra renderelnie
+a böngészőnek. Ezzel kevesebb számítás szükséges, a teljesítménybeli
+javulás egyértelmű eredmény.
+* Egyéb könyvtárakkal (Material UI, axios, stb.) magas kompatibilitás
+  * A React “csupán” egy JavaScript könyvtár, és “ennek tudatában” nem
+feltételezi egyéb technológiák használatát, ezáltal mind a backend (szerver
+alkalmazás), mind a többi, frontendhez (kliens alkalmazáshoz) használt
+technológiával, könyvtárral általában magas szintű kompatibilitásra
+számíthatunk.
+
+#### Styled Components
+A kliens alkalmazás React függvény komponenseket használ. Ez azt
+eredményezi, hogy nem kellenek bonyolult életciklussal rendelkező,
+React.Component -ből származó osztályokat implementálni, így tömörebb,
+kifejezőbb kód írható.
+A “styled components” könyvtár segítségével az egyes
+függvénykomponensek vizuális megjelenítését lehet JavaScript kódban
+kialakítani, mellyel – bár kódunk fájlonként bővül – a kódbázis hierarchiája
+tisztább, átláthatóbb marad, nincs szükség ‘.css’ fájlokra.
+
+#### Axios
+
+Az kliens alkalmazás a szerver alkalmazással való API kommunikációra az
+Axios könyvtárat használja.
+Az axios előnyei közé tartozik a beépített Fetch API-val szemben a készen
+kapott CSRF/XSRF (cross-site request forgery)-vel szembeni védelem, illetve
+az, hogy a kapott válasz egy kész JavaScript objektum így további
+átalakítás(ok)ra nincs szükség használatához, továbbá a képessége
+opcionális request illetve response interceptorok alkalmazására, melyekkel
+könnyedén módosíthatjuk kiküldés előtt HTTP request-jeinket vagy
+felhasználás előtt a kapott HTTP response-okat.
+
+#### Redux
+
+A korábban említett Komponens alapú működése a Reactnak nem minden
+esetben előny. Könnyen előállhat olyan állapot, amikor ahhoz, hogy egyes
+“gyerek” DOM elemekhez eljusson a megjelenítendő adat, az elemek
+“szülőjének” - és akár annak a “szülőjének” is tárolnia kell azt, hogy a “gyerek”
+objektumhoz továbbíthassák. Ekkor az adat redundánsan többször kerül
+tárolásra a DOM fa 3 szintjén.
+Erre a problémára kínál megoldást a Redux, mely az alkalmazás állapotát -
+vagy annak egy részét “központilag” képes tárolni, így nem szükséges
+redundánsan tárolni az adatokat, az a komponens aminek szüksége van rá, a
+Redux “store”-ból el tudja érni és felhasználhatja.
+A Redux szinkron működésű alapvetően, de a reduxjs-toolkit alkalmazása
+lehetővé teszi “asyncThunk”-ok létrehozását, melyek aszinkron műveleteket
+képesek a Redux-ba szinkron módon “bekötni”, így például egy aszinkron API
+hívás válasza a “komponensek számára” szinkron módon elérhető a Redux
+store adott “szeletéből” (slice-ából).
+
+### Megvalósítás
+
+* A kliens alkalmazás egy React projekt templatet használ, melyet az “npx
+create-react-app <app-neve>” paranccsal generálhatunk.
+
+#### A projekt hierarchiája
+
+* Az “assets” mappába kerültek a megjelenítéshez
+szükséges képek, ikonok.
+
+* A “components” mappába kerültek a React
+Funcitonal component-ek, melyeket külön fájlokba
+szervezve újrafelhasználhatóvá tettem, elkerülve a
+kódduplikációt.
+
+* A constants mappába kerültek a projekthez tartozó
+általános konstansok, melyekkel a projekt egyes
+részei könnyebben paraméterezhetőek (1 helyen elég
+lenne átírni, egyes komponensek ezeket hivatkozva
+működnek).
+
+* A pages mappába értelemszerűen az oldalak
+kerültek, melyek szintén Functional Component
+formájában lettek implementálva, ezek használják az
+előzőlegesen definiált komponenseket.
+
+* A redux mappába került az alkalmazás állapotának
+egy részét tároló és kezelő redux store illetve a slice-ok.
