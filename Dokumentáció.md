@@ -177,11 +177,11 @@ A teljes webalkalmazás áll:
 A Keycloak és a backend alkalmazás is a MySQL adatbázisra támaszkodik az adatok tárolásánál, ennél fogva a dockerizált környezetben az egyetlen perzisztált konténer az adatbázis.
 
 ## Telepítés és futtatás
-A rendszer támogató komponenseit a DockerStack könyvtárban található compose fájl használatával indíthatjuk.
-* docker-compose -f backend_security_stack.yaml up 
-Ezután a backend Spring alkalmazást kell futtatni, ami egy fat-jar fájl és Java 11 kell a futtatásához. A backend project root mappában található.
-* java -jar app.jar -Dfile.encoding=windows-1250
-Majd a frontend-et kell indítani npm program szükséges hozzá és a frontend mappából indítjuk:
-* npm i
-* npm start
+* A rendszer támogató komponenseit a DockerStack könyvtárban található compose fájl használatával indíthatjuk.
+  * docker-compose -f backend_security_stack.yaml up 
+* Ezután a backend Spring alkalmazást kell futtatni, ami egy fat-jar fájl és Java 11 kell a futtatásához. A backend project root mappában található.
+  * java -jar app.jar -Dfile.encoding=windows-1250
+* Majd a frontend-et kell indítani npm program szükséges hozzá és a frontend mappából indítjuk:
+  * npm i
+  * npm start
 
