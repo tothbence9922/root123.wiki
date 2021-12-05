@@ -1,4 +1,7 @@
 ### Natív Parser
+### Projekt tartalma
+A Parser futtatható egyedülálló alkalmazásként is, a projektben található makefile segítségével, ez a Parser mappában található forráskódókat használja.
+A caffparser mappában található fájlok a webalkalmazáshoz szükséges dll előállításához szükségesek.
 #### Fejlesztés
 ##### Caff fájlformátum
 A legfontosabb elvárás a parser-rel szemben, hogy detektálja hibás, azaz a megadott formátumtól eltérő caff fájlokat. Hiba esetén exception-el jelezzük a az okot. A következő hibalehetőségeket teszteljük a Parser futása alatt:
