@@ -161,7 +161,9 @@ A fájlokat Entity-DTO kapcsolatban visszük át a frontend-re így szabályozha
 Ebben az osztályban történik az EndPointok definiálása, és a adatok ellenőrzése. A Natív Parser is itt kerül meghívásra amikor a feltöltöt fájlhoz kigeneráljuk a meta adatokat és az előnézet képét a megjelenítés számára. A felhasználókhoz kötött log-olás is történik meg, minden kérésnél ellenőrizzük a felhasználónév meglétét a tevékenység naplózásához.
 #### Security konfigurációs osztályok
 A Spring Boot beépített Spring Security-t használja a program külső authentikációs és authorizációs szerverrel mivel a Spring Boot nem támogat belső szervert az újabb verziókban. Ehhez a Security osztályokban a Keycloak nevű authentikációs szerver RBAC megoldását kellett a Spring Security RBAC szerepeivel és hozzáférésengedélyezésével össze egyeztetni. Ehhez a JWT token-ből kivont információkat a Spring Security-szerepekre forgatjuk.
-A Keycloak saját integrációs könyvtárral is rendelkezik de az a megoldás erősen megköti az program funkcióit.
-A Security Konfigurációiban megadjuk a védett elérési útvonalakat ahol megköveteljük a belépést, ez nálunk mindenhol kötelező mivel nincs publikus böngészési felületünk. 
+* A Keycloak saját integrációs könyvtárral is rendelkezik de az a megoldás erősen megköti az program funkcióit.
+* A Security Konfigurációiban megadjuk a védett elérési útvonalakat ahol megköveteljük a belépést, ez nálunk mindenhol kötelező mivel nincs publikus böngészési felületünk. 
 Beállítjuk az egyes felhasználók által végrehajtható műveleteket, így az admin felhasználók jogosultak csak a szerkesztésre, míg az össze felhasználó tud létrehozni CAFF fájlokat és kommenteket.
+* A felhasználó nyilvántartás és managelést is a Keycloak végzi amit a fronted api-n keresztül menedzselünk.
+
 
