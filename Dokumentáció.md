@@ -39,3 +39,8 @@ Random bemenetre is teszteltünk, erre a célra AFL fuzzer-t alkalmaztunk, ennek
 ##### Memóriaszivárgás
 Egy másik fontos szempont volt, hogy a parser ne okozzon memóriaszivárgást ,ezt fejlesztés közben is figyeltük illetve, a kész futtatható fájlt is megvizsgáltuk. A szivárgás detektálására valgrind-ot használtunk aminek kimenete megtalálható a Parser_test mappában valgrind.log néven.
 ## Webalkalmazás
+
+### Felhasznált technológiák
+#### React
+#### React
+#### React
