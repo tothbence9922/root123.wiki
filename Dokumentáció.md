@@ -14,7 +14,9 @@ A legfontosabb elvárás a parser-rel szemben, hogy detektálja hibás, azaz a m
 * A length mező értéke egyezik-e a valós hosszal
 * Nem történik-e túlindexelés
 * A CIFF fájl paraméterei megfelelőek-e (content_size)
-* CIFF tag-ek és caption-ök helyessége<br/>  
+* CIFF tag-ek és caption-ök helyessége<br/> 
+##### Static code analízis
+A fejlesztés során, minden nagyobb mérföldkő után analizáltuk az általunk írt kódot, majd a szoftver (cppcheck) által ajánlott javításokat eszközöltük.
 #### Tesztelés
 ##### Tesztfájlok
 A három caff fájlon kívül több hibás fájllal is teszteltük a parser-t ,ezek megtalálhatóak Parser_test/test_files mappában. Mindegyik fájlban más-más hibás block található. A tesztelés során az általunk elvárt exception-ök jelentkeztek.
