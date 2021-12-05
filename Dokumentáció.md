@@ -165,12 +165,15 @@ A Keycloak saját integrációs könyvtárral is rendelkezik de az a megoldás e
 * A Security Konfigurációiban megadjuk a védett elérési útvonalakat ahol megköveteljük a belépést, ez nálunk mindenhol kötelező mivel nincs publikus böngészési felületünk. 
 * Beállítjuk az egyes felhasználók által végrehajtható műveleteket, így az admin felhasználók jogosultak csak a szerkesztésre, míg az össze felhasználó tud létrehozni CAFF fájlokat és kommenteket.
 * A felhasználó nyilvántartás és managelést is a Keycloak végzi amit a fronted api-n keresztül menedzselünk.
+#### Tesztelés
+A backend tesztelését Unit tesztekkel és funkciónális tesztekkel végeztük, a környezet által nyújtott kód ellenőrzési és tesztelési funckiókon túl.
 ### Környezet komponensei
 A teljes webalkalmazás áll:
 * MySQL adatbázisból.
 * Keycloak authentikációs szerverből.
-* React frontend alkalmazás.
-* Spring Boot backend alkalmazás.
+* React frontend alkalmazásból.
+* Spring Boot backend alkalmazásból.
+
 A Keycloak és a backend alkalmazás is a MySQL adatbázisra támaszkodik az adatok tárolásánál, ennél fogva a dockerizált környezetben az egyetlen perzisztált konténer az adatbázis.
 
 
