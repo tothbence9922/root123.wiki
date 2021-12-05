@@ -147,3 +147,21 @@ előzőlegesen definiált komponenseket.
 
 * A redux mappába került az alkalmazás állapotának
 egy részét tároló és kezelő redux store illetve a slice-ok.
+A webes alkalmazásunk egy React frontend és egy Java Spring Boot backend-ből áll össze, amit támogat egy MySQL adatbázis, egy Keycloak authentikációs szerver és egy Php MyAdmin webfelület.
+
+### Backend service
+A backend feladata volt tárolni és elérhetővé tenni a CAFF fájlokat a frontend alkalmazás számára. Mindezek mellett az adatok perzisztálását és az alkalmazás megfelelő védelmét is támogatnia kell.
+#### Domain service
+Az adatok tárolását a JPA és Hibernate rendszerekkel támogatja a Spring Boot környezet. Az alkalmazás elkészítéséhez ezért egy adatmodell-re volt szükség ami a megfelelő adatok tárolására alkalmas.
+<br/><img alt="Fuzzing Result" src="https://github.com/tothbence9922/root123/blob/main/documentation/images/CAffWebshopDataModell.drawio.png"><br/>
+Az adatmodell-ben a fájlokat BLOB-ként illetve LOB (LONG-BLOB)-ként tároljuk, ez 4GB méretig lehetséges a MySQL adatbázisokban így megfelelő a CAFF fájlok tárolására és egyszerű a kezelése, nincs párhuzamos fájlrendszer karbantartás. A megfelelő méretű fájlok támogatását mind a webserveren mind a MySQL adatbázisban be kell állítani, a méret jelenlegi beállítása 50MB-ig engedélyezi a feltöltést de ez tetszés szerint változtathtató 4GB-ig.
+#### DTO és Converter service
+A fájlokat Entity-DTO kapcsolatban visszük át a frontend-re így szabályozhatjuk a kiadott információ tartalmát a tárolttól függetlenül. Esetünkben különböző válaszokat adunk a Create, GetAll és GetById kérésekre a kommunikáció optimalizálására.
+#### Controller service
+Ebben az osztályban történik az EndPointok definiálása, és a adatok ellenőrzése. A Natív Parser is itt kerül meghívásra amikor a feltöltöt fájlhoz kigeneráljuk a meta adatokat és az előnézet képét a megjelenítés számára. A felhasználókhoz kötött log-olás is történik meg, minden kérésnél ellenőrizzük a felhasználónév meglétét a tevékenység naplózásához.
+#### Security konfigurációs osztályok
+A Spring Boot beépített Spring Security-t használja a program külső authentikációs és authorizációs szerverrel mivel a Spring Boot nem támogat belső szervert az újabb verziókban. Ehhez a Security osztályokban a Keycloak nevű authentikációs szerver RBAC megoldását kellett a Spring Security RBAC szerepeivel és hozzáférésengedélyezésével össze egyeztetni. Ehhez a JWT token-ből kivont információkat a Spring Security-szerepekre forgatjuk.
+A Keycloak saját integrációs könyvtárral is rendelkezik de az a megoldás erősen megköti az program funkcióit.
+A Security Konfigurációiban megadjuk a védett elérési útvonalakat ahol megköveteljük a belépést, ez nálunk mindenhol kötelező mivel nincs publikus böngészési felületünk. 
+Beállítjuk az egyes felhasználók által végrehajtható műveleteket, így az admin felhasználók jogosultak csak a szerkesztésre, míg az össze felhasználó tud létrehozni CAFF fájlokat és kommenteket.
+
