@@ -1,4 +1,13 @@
 ### Natív Parser
+#### Fejlesztés
+##### Caff fájlformátum
+A legfontosabb elvárás a parser-rel szemben, hogy detektálja hibás, azaz a megadott formátumtól eltérő caff fájlokat. Hiba esetén exception-el jelezzük a az okot. A következő hibalehetőségeket teszteljük a Parser futása alatt:
+* A fejlécek elején található ID helyessége
+* Szintén a fejléc mezőkben található "magic" blokkok helyessége
+* A length mező értéke egyezik-e a valós hosszal
+* Nem történik-e túlindexelés
+* A CIFF fájl paraméterei megfelelőek-e (content_size)
+* CIFF tag-ek és caption-ök helyessége<br/>  
 #### Tesztelés
 ##### Tesztfájlok
 A három caff fájlon kívül több hibás fájllal is teszteltük a parser-t ,ezek megtalálhatóak Parser_test/test_files mappában. Mindegyik fájlban más-más hibás block található. A tesztelés során az általunk elvárt exception-ök jelentkeztek.
